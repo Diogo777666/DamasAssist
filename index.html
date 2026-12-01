@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <title>Damas Assist — assistente de jogadas</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">ASSISTENTE DE JOGO</p>
+          <h1>Damas <span>Assist</span></h1>
+          <p class="subtitle">Monte a posição e encontre uma jogada legal.</p>
+        </div>
+        <span class="version-tag">MVP 0.1</span>
+      </header>
+
+      <div class="workspace">
+        <section class="board-panel" aria-label="Tabuleiro de damas">
+          <div class="board-frame">
+            <div class="board-coordinates" aria-hidden="true">
+              <span>8</span><span>7</span><span>6</span><span>5</span>
+              <span>4</span><span>3</span><span>2</span><span>1</span>
+            </div>
+            <div id="board" class="board" role="grid" aria-label="Tabuleiro 8 por 8"></div>
+            <div class="file-coordinates" aria-hidden="true">
+              <span>a</span><span>b</span><span>c</span><span>d</span>
+              <span>e</span><span>f</span><span>g</span><span>h</span>
+            </div>
+          </div>
+          <p class="board-hint">Selecione uma peça e clique em uma casa escura para editar.</p>
+        </section>
+
+        <aside class="control-panel">
+          <section class="control-section">
+            <h2>Posição</h2>
+            <label class="field-label" for="turn">Jogador da vez</label>
+            <select id="turn">
+              <option value="w">Brancas</option>
+              <option value="b">Pretas</option>
+            </select>
+          </section>
+
+          <section class="control-section">
+            <h2>Editar tabuleiro</h2>
+            <div class="piece-tools" role="radiogroup" aria-label="Peça para inserir">
+              <label class="piece-tool">
+                <input type="radio" name="piece" value="w" checked>
+                <span class="tool-disc white-tool"></span><span>Branca</span>
+              </label>
+              <label class="piece-tool">
+                <input type="radio" name="piece" value="W">
+                <span class="tool-disc white-tool"><b>D</b></span><span>Dama branca</span>
+              </label>
+              <label class="piece-tool">
+                <input type="radio" name="piece" value="b">
+                <span class="tool-disc black-tool"></span><span>Preta</span>
+              </label>
+              <label class="piece-tool">
+                <input type="radio" name="piece" value="B">
+                <span class="tool-disc black-tool"><b>D</b></span><span>Dama preta</span>
+              </label>
+              <label class="piece-tool">
+                <input type="radio" name="piece" value="erase">
+                <span class="erase-tool">×</span><span>Remover peça</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section actions">
+            <h2>Análise</h2>
+            <button id="analyze-button" class="button button-primary" type="button">
+              Analisar jogada
+            </button>
+            <button id="camera-button" class="button button-secondary" type="button">
+              Abrir câmera
+            </button>
+            <button id="clear-button" class="button button-quiet" type="button">
+              Limpar tabuleiro
+            </button>
+          </section>
+
+          <p id="status" class="status" role="status" aria-live="polite">
+            Posição inicial pronta para análise.
+          </p>
+        </aside>
+      </div>
+
+      <section id="camera-panel" class="camera-panel" aria-label="Câmera" hidden>
+        <div class="camera-header">
+          <div>
+            <h2>Referência visual</h2>
+            <p>Fotografe o tabuleiro físico ou escolha uma imagem.</p>
+          </div>
+          <button id="back-button" class="button button-quiet" type="button">Voltar ao tabuleiro</button>
+        </div>
+        <div class="camera-preview">
+          <video id="camera-video" autoplay playsinline></video>
+          <img id="camera-photo" alt="Fotografia do tabuleiro" hidden>
+        </div>
+        <p id="camera-message" class="camera-message" role="status" aria-live="polite"></p>
+        <div class="camera-actions">
+          <button id="capture-button" class="button button-primary" type="button">Capturar fotografia</button>
+          <label class="button button-secondary file-button" for="image-file">Escolher imagem</label>
+          <input id="image-file" class="visually-hidden" type="file" accept="image/*">
+        </div>
+      </section>
+      <footer>O reconhecimento das peças não está incluído nesta versão.</footer>
+    </main>
+    <script src="game-engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
